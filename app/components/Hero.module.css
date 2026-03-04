@@ -1,0 +1,434 @@
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 120px 24px 80px;
+    overflow: hidden;
+}
+
+/* Subtle grid lines — very faint */
+.gridBg {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(var(--white-04) 1px, transparent 1px),
+        linear-gradient(90deg, var(--white-04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 10%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 10%, transparent 80%);
+}
+
+/* Ambient orbs — white only */
+.orbA,
+.orbB,
+.orbC {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    animation: blob 20s ease-in-out infinite;
+    opacity: 0.5;
+}
+
+.orbA {
+    width: 600px;
+    height: 600px;
+    background: rgba(255, 255, 255, 0.07);
+    top: 0%;
+    left: 5%;
+}
+
+.orbB {
+    width: 500px;
+    height: 500px;
+    background: rgba(255, 255, 255, 0.05);
+    bottom: 10%;
+    right: 0%;
+    animation-delay: -7s;
+}
+
+.orbC {
+    width: 350px;
+    height: 350px;
+    background: rgba(255, 255, 255, 0.04);
+    top: 50%;
+    left: 50%;
+    animation-delay: -14s;
+}
+
+.content {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+}
+
+/* Avatar — liquid glass ring */
+.avatarWrap {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 32px;
+}
+
+.avatar {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    position: relative;
+    z-index: 2;
+    border: 2px solid var(--white-15);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+}
+
+.avatarRing {
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    z-index: 1;
+    background: conic-gradient(from 0deg,
+            rgba(255, 255, 255, 0.15),
+            rgba(255, 255, 255, 0.05),
+            rgba(255, 255, 255, 0.2),
+            rgba(255, 255, 255, 0.05),
+            rgba(255, 255, 255, 0.15));
+    animation: orb-rotate 8s linear infinite;
+    filter: blur(2px);
+}
+
+.statusDot {
+    position: absolute;
+    bottom: 6px;
+    right: 8px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--green);
+    z-index: 3;
+    border: 3px solid var(--black);
+    animation: pulse 2.5s infinite;
+}
+
+/* Badge — frosted glass pill */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 22px;
+    border-radius: var(--radius-pill);
+    background: var(--glass-2);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    border: 1px solid var(--white-10);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--white-50);
+    margin-bottom: 32px;
+    box-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+        0 4px 16px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.5px;
+}
+
+.badgeDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2.5s infinite;
+}
+
+/* Title — calligraphic */
+.title {
+    margin-bottom: 18px;
+}
+
+.greeting {
+    display: block;
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--white-30);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+}
+
+.name {
+    display: block;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: -2px;
+    line-height: 1;
+    color: var(--white);
+    text-shadow: 0 0 60px rgba(255, 255, 255, 0.12), 0 0 120px rgba(255, 255, 255, 0.04);
+}
+
+/* Role typing */
+.roleRow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    font-size: 1.25rem;
+    margin-bottom: 28px;
+    height: 36px;
+}
+
+.rolePrefix {
+    color: var(--white-30);
+    font-weight: 300;
+    font-style: italic;
+}
+
+.roleText {
+    color: var(--white-90);
+    font-weight: 500;
+}
+
+.cursor {
+    color: var(--white-30);
+    font-weight: 300;
+    animation: blink 1s step-end infinite;
+    margin-left: 2px;
+}
+
+/* Description */
+.description {
+    font-size: 1.1rem;
+    color: var(--white-60);
+    max-width: 620px;
+    margin: 0 auto 40px;
+    line-height: 1.9;
+    font-weight: 300;
+    letter-spacing: 0.2px;
+}
+
+.description strong {
+    color: var(--white-95);
+    font-weight: 600;
+}
+
+.ycHighlight {
+    color: var(--white-95);
+    font-weight: 600;
+}
+
+/* Actions — liquid glass buttons */
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 56px;
+}
+
+.btnPrimary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 36px;
+    border-radius: var(--radius-pill);
+    font-size: 0.92rem;
+    font-weight: 600;
+    background: var(--white);
+    color: var(--black);
+    transition: all 0.4s var(--ease);
+    text-decoration: none;
+    box-shadow: 0 4px 30px rgba(255, 255, 255, 0.15), 0 0 60px rgba(255, 255, 255, 0.06);
+    letter-spacing: 0.3px;
+}
+
+.btnPrimary:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 50px rgba(255, 255, 255, 0.22), 0 0 80px rgba(255, 255, 255, 0.08);
+}
+
+.btnGlass {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 36px;
+    border-radius: var(--radius-pill);
+    font-size: 0.92rem;
+    font-weight: 600;
+    background: var(--glass-2);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    border: 1px solid var(--white-10);
+    color: var(--white-90);
+    transition: all 0.4s var(--ease);
+    text-decoration: none;
+    box-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.08) inset,
+        0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.btnGlass:hover {
+    background: var(--glass-3);
+    border-color: var(--white-20);
+    transform: translateY(-4px);
+    box-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.12) inset,
+        0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.btnIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--glass-2);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--white-08);
+    color: var(--white-50);
+    transition: all 0.4s var(--ease);
+    box-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
+        0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.btnIcon:hover {
+    color: var(--white);
+    border-color: var(--white-20);
+    transform: translateY(-4px);
+    box-shadow:
+        0 1px 0 0 rgba(255, 255, 255, 0.1) inset,
+        0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Stats — liquid glass cards */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.stat {
+    text-align: center;
+    padding: 24px 16px;
+    background: var(--glass-1);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    border: 1px solid var(--white-10);
+    border-radius: var(--radius-md);
+    transition: all 0.4s var(--ease);
+    box-shadow: var(--glass-shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Glass refraction highlight — white only */
+.stat::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.25),
+            transparent);
+    opacity: 0.6;
+    transition: opacity 0.4s;
+}
+
+.stat:hover::before {
+    opacity: 1;
+}
+
+.stat:hover {
+    border-color: var(--white-20);
+    transform: translateY(-6px);
+    box-shadow: var(--glass-shadow-hover);
+}
+
+.statNum {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--white);
+    font-style: italic;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+}
+
+.statLabel {
+    display: block;
+    font-size: 0.66rem;
+    font-weight: 500;
+    color: var(--white-40);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 6px;
+    font-family: var(--font-mono);
+}
+
+/* Scroll hint */
+.scrollHint {
+    position: absolute;
+    bottom: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--white-20);
+    font-size: 0.68rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: float 3s ease-in-out infinite;
+    font-family: var(--font-mono);
+}
+
+.scrollMouse {
+    width: 22px;
+    height: 36px;
+    border: 1.5px solid var(--white-15);
+    border-radius: 11px;
+    position: relative;
+}
+
+.scrollDot {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 6px;
+    background: var(--white-30);
+    border-radius: 2px;
+    animation: scrollDown 2s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .btnIcon {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .name {
+        font-size: 2.8rem;
+        letter-spacing: -1px;
+    }
+}

@@ -1,0 +1,415 @@
+.section {
+    padding: 160px 0;
+    position: relative;
+}
+
+/* Glass section divider */
+.section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.18),
+            transparent);
+}
+
+.container {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--white-30);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    padding: 6px 16px;
+    background: var(--glass-1);
+    border: 1px solid var(--white-05);
+    border-radius: var(--radius-pill);
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+    font-weight: 600;
+    letter-spacing: -1px;
+    line-height: 1.15;
+    color: var(--white);
+}
+
+.gradient {
+    color: var(--white-70);
+    font-style: italic;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: var(--white-50);
+    max-width: 580px;
+    margin: 18px auto 0;
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+/* Timeline */
+.timeline {
+    position: relative;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.timelineLine {
+    position: absolute;
+    left: 28px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg,
+            var(--white-15),
+            var(--white-08),
+            var(--white-05));
+}
+
+.timelineItem {
+    position: relative;
+    padding-left: 76px;
+    margin-bottom: 56px;
+}
+
+.timelineItem:last-child {
+    margin-bottom: 0;
+}
+
+.timelineDot {
+    position: absolute;
+    left: 19px;
+    top: 36px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--white-15);
+    background: var(--black);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s;
+}
+
+.timelineItem:hover .timelineDot {
+    border-color: var(--white-30);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.dotInner {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+/* Card — liquid glass */
+.card {
+    position: relative;
+    background: var(--glass-1);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    border: 1px solid var(--white-12);
+    border-radius: var(--radius);
+    padding: 40px;
+    overflow: hidden;
+    transition: all 0.4s var(--ease);
+    box-shadow: var(--glass-shadow);
+}
+
+/* Glass refraction overlay */
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.07) 0%,
+        transparent 30%,
+        transparent 70%,
+        rgba(255, 255, 255, 0.03) 100%
+    );
+    pointer-events: none;
+}
+
+/* Animated shimmer sweep */
+.card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 40%;
+    height: 200%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.04),
+        transparent
+    );
+    transform: translateX(-100%) rotate(15deg);
+    pointer-events: none;
+    transition: none;
+}
+
+.card:hover::after {
+    animation: card-shimmer 1.2s ease forwards;
+}
+
+.card:hover {
+    border-color: var(--white-22);
+    transform: translateY(-6px);
+    box-shadow: var(--glass-shadow-hover);
+}
+
+.cardAccent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    opacity: 0.6;
+    filter: blur(0.5px);
+}
+
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    gap: 16px;
+}
+
+.company {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.5px;
+}
+
+.ycBadge {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--white-15);
+    color: var(--white-90);
+    font-size: 0.6rem;
+    font-weight: 700;
+    border-radius: var(--radius-pill);
+    margin-left: 10px;
+    vertical-align: middle;
+    letter-spacing: 0.5px;
+    border: 1px solid var(--white-10);
+}
+
+.role {
+    display: block;
+    color: var(--white-50);
+    font-size: 0.88rem;
+    font-weight: 500;
+    margin-top: 4px;
+    font-style: italic;
+}
+
+.meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.location,
+.date {
+    font-size: 0.74rem;
+    color: var(--white-30);
+    font-weight: 500;
+    font-family: var(--font-mono);
+}
+
+.summary {
+    font-size: 0.9rem;
+    color: var(--white-50);
+    line-height: 1.8;
+    margin-bottom: 28px;
+    font-style: italic;
+    padding-left: 18px;
+    border-left: 2px solid var(--white-10);
+}
+
+/* Impact metrics — liquid glass inner cards */
+.impactGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.impactCard {
+    padding: 22px;
+    background: var(--glass-2);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--white-10);
+    border-radius: var(--radius-sm);
+    transition: all 0.35s var(--ease);
+    box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.08) inset;
+    position: relative;
+    overflow: hidden;
+}
+
+.impactCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    opacity: 0.5;
+    transition: opacity 0.4s;
+}
+
+.impactCard:hover::before {
+    opacity: 1;
+}
+
+.impactCard:hover {
+    border-color: var(--white-15);
+    transform: translateY(-3px);
+}
+
+.impactMetric {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 4px;
+    text-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
+}
+
+.impactLabel {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--white-40);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    font-family: var(--font-mono);
+}
+
+.impactDetail {
+    font-size: 0.78rem;
+    color: var(--white-40);
+    line-height: 1.65;
+    font-weight: 300;
+}
+
+/* Details */
+.detailsSection {
+    margin-bottom: 24px;
+}
+
+.detailsTitle {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--white-20);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+    font-family: var(--font-mono);
+}
+
+.details li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 12px;
+    font-size: 0.84rem;
+    color: var(--white-60);
+    line-height: 1.75;
+    font-weight: 300;
+}
+
+.details li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--white-40);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* Tech tags */
+.techRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.techTag {
+    padding: 5px 14px;
+    background: var(--glass-2);
+    color: var(--white-50);
+    font-size: 0.7rem;
+    font-weight: 500;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--white-08);
+    transition: all 0.3s;
+    font-family: var(--font-mono);
+}
+
+.techTag:hover {
+    color: var(--white-90);
+    border-color: var(--white-20);
+    background: var(--glass-3);
+}
+
+@media (max-width: 768px) {
+    .timelineLine {
+        left: 16px;
+    }
+
+    .timelineItem {
+        padding-left: 52px;
+    }
+
+    .timelineDot {
+        left: 7px;
+    }
+
+    .cardHeader {
+        flex-direction: column;
+    }
+
+    .meta {
+        align-items: flex-start;
+    }
+
+    .card {
+        padding: 24px;
+    }
+
+    .impactGrid {
+        grid-template-columns: 1fr;
+    }
+}

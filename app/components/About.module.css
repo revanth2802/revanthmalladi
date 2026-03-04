@@ -1,0 +1,292 @@
+.section {
+    padding: 140px 0;
+    position: relative;
+}
+
+.container {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 72px;
+}
+
+.tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--white-30);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    padding: 6px 16px;
+    background: var(--glass-1);
+    border: 1px solid var(--white-05);
+    border-radius: var(--radius-pill);
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+    font-weight: 600;
+    letter-spacing: -1px;
+    line-height: 1.15;
+    color: var(--white);
+}
+
+.gradient {
+    color: var(--white-70);
+    font-style: italic;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+}
+
+/* Text column */
+.textCol p {
+    color: var(--white-50);
+    margin-bottom: 20px;
+    line-height: 1.9;
+    font-size: 0.95rem;
+    font-weight: 300;
+}
+
+.textCol strong {
+    color: var(--white-95);
+    font-weight: 600;
+}
+
+.intro {
+    font-size: 1.1rem !important;
+    color: var(--white-70) !important;
+}
+
+.ycText {
+    color: var(--white-95) !important;
+}
+
+/* Highlights — liquid glass cards */
+.highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.highlightCard {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 22px;
+    background: var(--glass-1);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    border: 1px solid var(--white-12);
+    border-radius: var(--radius-sm);
+    transition: all 0.4s var(--ease);
+    box-shadow: var(--glass-shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.highlightCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.2),
+            transparent);
+    opacity: 0.5;
+    transition: opacity 0.4s;
+}
+
+.highlightCard:hover::before {
+    opacity: 1;
+}
+
+.highlightCard:hover {
+    border-color: var(--white-20);
+    transform: translateX(8px);
+    box-shadow: var(--glass-shadow-hover);
+}
+
+.highlightIcon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.highlightCard strong {
+    display: block;
+    color: var(--white-90);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.highlightCard span {
+    color: var(--white-30);
+    font-size: 0.76rem;
+    font-family: var(--font-mono);
+}
+
+/* Terminal — deep glass, darker interior */
+.terminalCol {
+    position: sticky;
+    top: 100px;
+}
+
+.terminal {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(50px) saturate(180%);
+    -webkit-backdrop-filter: blur(50px) saturate(180%);
+    border: 1px solid var(--white-14);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--glass-shadow-elevated);
+    position: relative;
+}
+
+.terminal::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.06) 0%,
+        transparent 30%,
+        transparent 70%,
+        rgba(255, 255, 255, 0.02) 100%
+    );
+    pointer-events: none;
+}
+
+.terminalBar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 22px;
+    background: var(--glass-1);
+    border-bottom: 1px solid var(--white-05);
+}
+
+.dots {
+    display: flex;
+    gap: 8px;
+}
+
+.dots span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.dotRed {
+    background: var(--white-30);
+}
+
+.dotYellow {
+    background: var(--white-20);
+}
+
+.dotGreen {
+    background: var(--white-15);
+}
+
+.terminalTitle {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--white-30);
+}
+
+.terminalBody {
+    padding: 24px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    line-height: 1.75;
+}
+
+.terminalLine {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.prompt {
+    color: var(--white-50);
+    font-weight: 600;
+}
+
+.cmd {
+    color: var(--white-90);
+}
+
+.output {
+    color: var(--white-50);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    white-space: pre-wrap;
+    line-height: 1.7;
+}
+
+.termCursor {
+    color: var(--white-30);
+    animation: blink 1s step-end infinite;
+}
+
+/* Floating orbs around terminal */
+.floatingOrb {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    background: var(--glass-3);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--white-15);
+    border-radius: 50%;
+    box-shadow: var(--glass-shadow), 0 0 20px rgba(255, 255, 255, 0.04);
+    animation: float 4s ease-in-out infinite;
+}
+
+.orb1 {
+    top: -18px;
+    right: -8px;
+}
+
+.orb2 {
+    bottom: 32px;
+    right: -22px;
+    animation-delay: -1.5s;
+}
+
+.orb3 {
+    bottom: -8px;
+    left: 32px;
+    animation-delay: -3s;
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .terminalCol {
+        position: static;
+    }
+}
